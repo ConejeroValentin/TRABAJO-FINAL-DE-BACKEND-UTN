@@ -1,0 +1,118 @@
+# M16 Turismo - Sistema Full Stack de Reservas
+
+## Descripción del proyecto
+
+M16 Turismo es una aplicación web desarrollada como práctica de un sistema full stack utilizando React en el frontend, Node.js con Express en el backend y MongoDB como base de datos.
+
+El objetivo del sistema es simular una plataforma simple de reservas de viajes, donde un usuario puede registrarse, iniciar sesión, seleccionar destinos turísticos y gestionar sus pedidos.
+
+---
+
+## Arquitectura general
+
+El sistema está dividido en dos capas principales:
+
+### Frontend (Cliente)
+- React (Vite)
+- React Router DOM
+- Axios
+- CSS puro
+
+### Backend (Servidor)
+- Node.js
+- Express
+- MongoDB con Mongoose
+- bcrypt para encriptación de contraseñas
+- dotenv para variables de entorno
+
+---
+
+## Funcionamiento lógico del sistema
+
+### 1. Registro de usuario
+
+El usuario ingresa sus datos (nombre, email y contraseña).  
+El backend recibe la solicitud, valida los datos y encripta la contraseña utilizando bcrypt antes de almacenarla en la base de datos MongoDB.
+
+El usuario queda registrado en la colección de usuarios.
+
+---
+
+### 2. Login de usuario
+
+El usuario ingresa email y contraseña.
+
+El backend:
+- Busca el usuario por email
+- Compara la contraseña ingresada con la almacenada (bcrypt.compare)
+- Si los datos son correctos, retorna un objeto con los datos del usuario
+
+El frontend almacena este usuario en localStorage para mantener la sesión activa.
+
+---
+
+### 3. Visualización de destinos (Home)
+
+En la pantalla principal (Home), el usuario puede ver distintos destinos turísticos disponibles.
+
+Cada destino tiene un botón de reserva.
+
+---
+
+### 4. Creación de pedidos
+
+Cuando el usuario presiona “Reservar”:
+
+- Se verifica si el usuario está logueado
+- Se envía una petición POST al backend con:
+  - email del usuario
+  - destino seleccionado
+
+El backend guarda este pedido en la base de datos asociado al email del usuario.
+
+---
+
+### 5. Visualización de pedidos (MisPedidos)
+
+El sistema permite obtener todos los pedidos asociados al email del usuario logueado.
+
+Flujo:
+- El frontend solicita al backend los pedidos del usuario
+- El backend filtra los pedidos por email
+- Se devuelven y se renderizan en pantalla
+
+---
+
+### 6. Eliminación de pedidos
+
+Cada pedido puede eliminarse individualmente.
+
+El frontend envía el ID del pedido al backend, el cual elimina el registro correspondiente en MongoDB.
+
+---
+
+### 7. Envío por WhatsApp
+
+Cada pedido incluye un botón que genera un enlace a WhatsApp con un mensaje predefinido, incluyendo el destino seleccionado.
+
+Este proceso se realiza completamente en el frontend mediante URL dinámica.
+
+---
+
+## Gestión de estado
+
+El sistema no utiliza Redux ni Context API.  
+El estado de autenticación se maneja mediante localStorage.
+
+Estructura del usuario almacenado:
+
+```json
+{
+  "user": {
+    "nombre": "Nombre del usuario",
+    "email": "email@ejemplo.com"
+  }
+}
+.env : PORT=3000
+
+MONGO_URI=mongodb://127.0.0.1:27017/m16turismo
